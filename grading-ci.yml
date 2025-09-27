@@ -1,0 +1,16 @@
+stages:
+  - grade
+
+grade:
+  stage: grade
+  image: $TESTING_DOCKER_IMAGE
+  script:
+    - echo $CI_PROJECT_NAME
+    - ls -al
+    - pwd
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "api"
+  artifacts:
+    paths: 
+      - PA${PA}_grade.txt
+      - PA${PA}_debug.txt
